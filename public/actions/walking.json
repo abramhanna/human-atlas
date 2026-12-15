@@ -1,6 +1,7 @@
 {
   "action": "Walking",
   "assumptions": "Healthy adult walking on level ground at a comfortable, self-selected pace, about 1.3 m/s (4.7 km/h). Phases follow the right leg: early stance 0-10% of the stride (heel strike to foot flat), mid stance 10-30%, late stance 30-60% (heel rise to toe-off), swing 60-100%. Left-leg muscles assume a symmetrical gait, half a stride behind the right. Levels compare muscles within this action, not effort against maximum. Gluteus medius is rated 3 in stance because it is the main muscle holding the pelvis level, even though that role is stabilizing. Trunk and arm muscles are left out because the sources opened did not give their timing.",
+  "phaseLabel": "right leg",
   "phases": [
     {
       "name": "Early stance",

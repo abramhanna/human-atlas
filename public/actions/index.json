@@ -1,8 +1,22 @@
 {
   "actions": [
-    {"id": "walking", "name": "Walking", "file": "walking.json"},
-    {"id": "breathing", "name": "Breathing"},
-    {"id": "running", "name": "Running"},
-    {"id": "swimming", "name": "Swimming"}
+    {
+      "id": "walking",
+      "name": "Walking",
+      "file": "walking.json"
+    },
+    {
+      "id": "breathing",
+      "name": "Breathing",
+      "file": "breathing.json"
+    },
+    {
+      "id": "running",
+      "name": "Running"
+    },
+    {
+      "id": "swimming",
+      "name": "Swimming"
+    }
   ]
 }

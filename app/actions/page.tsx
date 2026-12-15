@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import {ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,Info,ListOrdered,Pause,Play,X} from 'lucide-react';
+import {ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,Eye,EyeOff,Info,ListOrdered,Pause,Play,X} from 'lucide-react';
 import {Sheet,SheetContent,SheetTitle,SheetDescription} from '@/components/ui/sheet';
 import AnatomyScene from '../scene';
 import type {Atlas,Part,SceneState,SystemId,View} from '../anatomy';
@@ -18,7 +18,7 @@ export default function ActionsPage(){
  const [atlas,setAtlas]=useState<Atlas|null>(null),[progress,setProgress]=useState(0),[error,setError]=useState('');
  const [index,setIndex]=useState<ActionIndexEntry[]>([]),[actionId,setActionId]=useState<string|null>(null),[action,setAction]=useState<ActionData|null>(null),[actionError,setActionError]=useState('');
  const [phase,setPhase]=useState(0),[playing,setPlaying]=useState(false),[selectedId,setSelectedId]=useState<string|null>(null);
- const [view,setView]=useState<View>('front'),[reset,setReset]=useState(0),[about,setAbout]=useState(false),[listOpen,setListOpen]=useState(false);
+ const [view,setView]=useState<View>('front'),[reset,setReset]=useState(0),[about,setAbout]=useState(false),[listOpen,setListOpen]=useState(false),[activeOnly,setActiveOnly]=useState(false);
  const detailTitle=useRef<HTMLHeadingElement>(null),aboutTitle=useRef<HTMLHeadingElement>(null),headerRef=useRef<HTMLElement>(null),pickerRef=useRef<HTMLElement>(null),dockRef=useRef<HTMLElement>(null);
  const [insets,setInsets]=useState({top:16,bottom:200});
  // Tell the scene how much of the screen the controls cover, so the whole body stays in view.
@@ -38,13 +38,15 @@ export default function ActionsPage(){
   return()=>abort.abort();},[]);
  const entry=index.find(a=>a.id===actionId);
  useEffect(()=>{if(!entry?.file)return;const abort=new AbortController();setAction(null);setActionError('');setPhase(0);setPlaying(false);
-  getJson(ACTIONS_BASE+entry.file,abort.signal).then(d=>setAction(parseAction(d))).catch(e=>{if(e.name!=='AbortError')setActionError(e.message);});
+  getJson(ACTIONS_BASE+entry.file,abort.signal).then(d=>{const a=parseAction(d);setAction(a);setActiveOnly(!!a.activeOnly);}).catch(e=>{if(e.name!=='AbortError')setActionError(e.message);});
   return()=>abort.abort();},[entry?.file]);
 
  const parts=useMemo(()=>new Map(atlas?.parts.map(p=>[p.id,p])),[atlas]);
  const muscleIds=useMemo(()=>atlas?.parts.filter(p=>p.system==='muscular').map(p=>p.id)??[],[atlas]);
  const current=action?.phases[phase];
  const colors=useMemo(()=>phaseColors(current,muscleIds),[current,muscleIds]);
+ // "Active only": hide muscles that are not working in this phase, so deep muscles can be seen.
+ const hidden=useMemo(()=>{if(!activeOnly)return NO_SELECTION;const on=new Set(current?.muscles.map(m=>m.id));return muscleIds.filter(id=>!on.has(id));},[activeOnly,current,muscleIds]);
  // IDs in the action file that the model does not contain are skipped, and reported once.
  const missing=useMemo(()=>{if(!action||!atlas)return[];const ids=new Set(action.phases.flatMap(p=>p.muscles.map(m=>m.id)));return [...ids].filter(id=>parts.get(id)?.system!=='muscular');},[action,atlas,parts]);
  useEffect(()=>{if(missing.length)console.warn(`Action "${action?.action}": ${missing.length} muscle id(s) not in the model were skipped:`,missing);},[missing,action]);
@@ -58,7 +60,7 @@ export default function ActionsPage(){
   window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[step,about]);
 
  const selected=useMemo(()=>selectedId?[selectedId]:NO_SELECTION,[selectedId]);
- const sceneState=useMemo<SceneState>(()=>({explode:0,visible:VISIBLE,selected,isolate:false,view,rotate:false,reset,colors,insets,inspectorOpen:false}),[selected,view,reset,colors,insets]);
+ const sceneState=useMemo<SceneState>(()=>({explode:0,visible:VISIBLE,selected,isolate:false,view,rotate:false,reset,colors,insets,hidden,inspectorOpen:false}),[selected,view,reset,colors,insets,hidden]);
  const select=useCallback((id:string)=>{setSelectedId(id);setListOpen(false);},[]);
  const selectedPart=selectedId?parts.get(selectedId):undefined;
  const activeHere=(id:string)=>current?.muscles.find(m=>m.id===id);
@@ -74,12 +76,14 @@ export default function ActionsPage(){
 </nav>
   <button className="ax-icon ax-info glass" aria-label="Sources, credits and notes" title="Sources, credits and notes" onClick={()=>setAbout(true)}><Info size={18}/></button>
 
-  <nav className="ax-views glass" aria-label="Camera view">{VIEWS.map(v=><button key={v.id} className={view===v.id?'active':''} aria-pressed={view===v.id} aria-label={v.name} title={v.name} onClick={()=>{setView(v.id);setReset(r=>r+1);}}>{v.label}</button>)}</nav>
+  <nav className="ax-views glass" aria-label="Camera view">{VIEWS.map(v=><button key={v.id} className={view===v.id?'active':''} aria-pressed={view===v.id} aria-label={v.name} title={v.name} onClick={()=>{setView(v.id);setReset(r=>r+1);}}>{v.label}</button>)}
+   <button className={`ax-only ${activeOnly?'active':''}`} aria-pressed={activeOnly} aria-label="Show only active muscles" title={activeOnly?'Showing only active muscles':'Show only active muscles'} onClick={()=>setActiveOnly(a=>!a)}>{activeOnly?<EyeOff size={16}/>:<Eye size={16}/>}<span className="ax-desktop">Active only</span></button></nav>
 
   <section className={`ax-panel glass ${listOpen?'open':''}`} aria-label="Active muscles in this phase">
    <div className="ax-panel-head"><div><div className="eyebrow">{action?.action??'ACTION'}</div><h2>{current?.name??'…'}</h2></div><button className="ax-icon ax-mobile" aria-label="Close muscle list" onClick={()=>setListOpen(false)}><X size={18}/></button></div>
-   <div className="ax-list">{grouped.map(g=><div key={g.level} className="ax-group"><h3><i style={{background:g.color}}/>{g.label}<span>{g.muscles.length}</span></h3>
-    {g.muscles.length?g.muscles.map(m=><button key={m.id} className={selectedId===m.id?'active':''} onClick={()=>select(m.id)}><span>{parts.get(m.id)?.name}</span><small>{m.role}</small></button>):<p className="ax-none">None in this phase</p>}</div>)}</div>
+   {current?.note&&<p className="ax-note">{current.note}</p>}
+   {current&&!current.muscles.length&&current.note?null:<div className="ax-list">{grouped.map(g=><div key={g.level} className="ax-group"><h3><i style={{background:g.color}}/>{g.label}<span>{g.muscles.length}</span></h3>
+    {g.muscles.length?g.muscles.map(m=><button key={m.id} className={selectedId===m.id?'active':''} onClick={()=>select(m.id)}><span>{parts.get(m.id)?.name}</span><small>{m.role}</small></button>):<p className="ax-none">None in this phase</p>}</div>)}</div>}
   </section>
 
   {selectedPart&&<SelectionCard part={selectedPart} here={activeHere(selectedPart.id)} action={action} phase={phase} onClose={()=>setSelectedId(null)} titleRef={detailTitle} onPhase={i=>{setPlaying(false);setPhase(i);}}/>}
@@ -89,7 +93,7 @@ export default function ActionsPage(){
     <button className="ax-icon" aria-label="Previous phase" onClick={()=>{setPlaying(false);step(-1);}} disabled={!phaseCount}><ChevronLeft size={20}/></button>
     <button className="ax-play" aria-label={playing?'Pause':'Play through phases'} onClick={()=>setPlaying(p=>!p)} disabled={!phaseCount}>{playing?<Pause size={18}/>:<Play size={18}/>}<span>{playing?'Pause':'Play'}</span></button>
     <button className="ax-icon" aria-label="Next phase" onClick={()=>{setPlaying(false);step(1);}} disabled={!phaseCount}><ChevronRight size={20}/></button>
-    <div className="ax-phase-name" aria-live="polite"><small>Phase {phaseCount?phase+1:0} of {phaseCount} · right leg</small><strong>{current?.name??(actionError?'Unavailable':'Loading…')}</strong></div>
+    <div className="ax-phase-name" aria-live="polite"><small>Phase {phaseCount?phase+1:0} of {phaseCount}{action?.phaseLabel?` · ${action.phaseLabel}`:''}</small><strong>{current?.name??(actionError?'Unavailable':'Loading…')}</strong></div>
     <button className="ax-icon ax-mobile" aria-label="Show active muscles" onClick={()=>setListOpen(true)}><ListOrdered size={19}/></button>
    </div>
    <div className="ax-phases" role="tablist" aria-label="Phases">{action?.phases.map((p,i)=><button key={p.name} role="tab" aria-selected={i===phase} className={i===phase?'active':''} onClick={()=>{setPlaying(false);setPhase(i);}}>{p.name}{i===phase&&playing&&<i key={phase} className="ax-progress" style={{animationDuration:`${PHASE_MS}ms`}}/>}</button>)}</div>

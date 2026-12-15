@@ -5,8 +5,11 @@
  */
 export type Level = 1 | 2 | 3;
 export interface ActionMuscle {id: string; level: Level; role: string}
-export interface ActionPhase {name: string; muscles: ActionMuscle[]}
-export interface ActionData {action: string; assumptions: string; phases: ActionPhase[]; unmapped: string[]; sources: string[]}
+/** `note` is optional text shown with the phase, e.g. why no muscles are listed. */
+export interface ActionPhase {name: string; muscles: ActionMuscle[]; note?: string}
+/** `phaseLabel` is optional text after the phase counter, e.g. "right leg".
+ * `activeOnly: true` starts with inactive muscles hidden, for actions whose muscles lie deep. */
+export interface ActionData {action: string; assumptions: string; phaseLabel?: string; activeOnly?: boolean; phases: ActionPhase[]; unmapped: string[]; sources: string[]}
 /** An entry in index.json. An entry without `file` is shown as "Coming soon". */
 export interface ActionIndexEntry {id: string; name: string; file?: string; description?: string}
 export interface ActionIndex {actions: ActionIndexEntry[]}
@@ -40,7 +43,9 @@ export function parseAction(input: unknown): ActionData {
       if (![1, 2, 3].includes(m.level)) fail(`muscle ${m.id}: level must be 1, 2 or 3`);
       if (typeof m.role !== 'string') fail(`muscle ${m.id}: role must be a string`);
     });
-    return {name: (p as ActionPhase).name, muscles};
+    const note = (p as ActionPhase).note;
+    if (note !== undefined && typeof note !== 'string') fail(`phase "${(p as ActionPhase).name}": "note" must be a string`);
+    return {name: (p as ActionPhase).name, muscles, ...(isText(note) ? {note} : {})};
   });
   const list = (key: string) => {
     const v = d[key];
@@ -48,7 +53,9 @@ export function parseAction(input: unknown): ActionData {
     if (!Array.isArray(v) || !v.every(x => typeof x === 'string')) fail(`"${key}" must be a list of strings`);
     return v as string[];
   };
-  return {action: d.action as string, assumptions: d.assumptions as string, phases, unmapped: list('unmapped'), sources: list('sources')};
+  if (d.phaseLabel !== undefined && typeof d.phaseLabel !== 'string') fail('"phaseLabel" must be a string');
+  if (d.activeOnly !== undefined && typeof d.activeOnly !== 'boolean') fail('"activeOnly" must be true or false');
+  return {action: d.action as string, assumptions: d.assumptions as string, ...(isText(d.phaseLabel) ? {phaseLabel: d.phaseLabel} : {}), ...(d.activeOnly ? {activeOnly: true} : {}), phases, unmapped: list('unmapped'), sources: list('sources')};
 }
 
 export function parseIndex(input: unknown): ActionIndex {

@@ -1,6 +1,7 @@
 {
   "action": "Breathing",
   "assumptions": "Quiet breathing at rest: a healthy adult sitting upright and relaxed, breathing through the nose with no extra effort. Two phases: inhale and exhale. Both sides of the body work the same, so left and right muscles are listed together. Breathing in is active; breathing out at rest is passive, as the lungs and chest wall spring back, so the exhale phase lists no muscles. The parasternal intercostals (the part next to the breastbone that is active at rest) have no separate piece in the 3D model, so they are shown on the whole internal intercostal muscle; the side parts of that muscle work only in forced breathing out. Genioglossus data come from people lying down; its activity upright may be lower. Left out because they work only when breathing is harder (exercise, deep or forced breaths): sternocleidomastoid, pectoralis minor and the abdominal muscles. Levatores costarum and the throat muscles were not checked in the sources opened, so they are left out.",
+  "activeOnly": true,
   "phases": [
     {
       "name": "Inhale",

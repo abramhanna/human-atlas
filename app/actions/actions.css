@@ -136,3 +136,8 @@
  .ax-footer{bottom:6px;flex-direction:row}
 }
 @media(prefers-reduced-motion:reduce){.ax-progress{animation:none;transform:none}}
+
+.ax-note{margin:4px 2px 12px;font-size:13.5px;line-height:1.45;color:#3d4247;background:#f3f5f6;border-radius:10px;padding:10px 12px}
+.ax-views .ax-only{display:flex;align-items:center;gap:6px;margin-left:4px;border-left:1px solid #e3e6e8;border-radius:0 7px 7px 0}
+@media (max-width:767px){.ax-views .ax-only{margin:4px 0 0;border-left:0;border-top:1px solid #e3e6e8;border-radius:0 0 7px 7px;justify-content:center}}
+@media (max-height:600px) and (orientation:landscape){.ax-views .ax-only{margin:0 0 0 4px;border-top:0;border-left:1px solid #e3e6e8}}

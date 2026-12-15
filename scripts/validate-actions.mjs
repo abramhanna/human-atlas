@@ -31,6 +31,7 @@ for (const entry of index.actions) {
   try { action = parseAction(read(`public/actions/${entry.file}`)); } catch (e) { problems.push(`${entry.file}: ${e.message}`); continue; }
   const ids = new Set();
   for (const phase of action.phases) {
+    if (!phase.muscles.length && !phase.note) problems.push(`${entry.file} / ${phase.name}: no muscles listed, so add a "note" saying why`);
     const seen = new Set();
     for (const m of phase.muscles) {
       ids.add(m.id);
