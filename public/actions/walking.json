@@ -1,0 +1,382 @@
+{
+  "action": "Walking",
+  "assumptions": "Healthy adult walking on level ground at a comfortable, self-selected pace, about 1.3 m/s (4.7 km/h). Phases follow the right leg: early stance 0-10% of the stride (heel strike to foot flat), mid stance 10-30%, late stance 30-60% (heel rise to toe-off), swing 60-100%. Left-leg muscles assume a symmetrical gait, half a stride behind the right. Levels compare muscles within this action, not effort against maximum. Gluteus medius is rated 3 in stance because it is the main muscle holding the pelvis level, even though that role is stabilizing. Trunk and arm muscles are left out because the sources opened did not give their timing.",
+  "phases": [
+    {
+      "name": "Early stance",
+      "muscles": [
+        {
+          "id": "FJ1439",
+          "level": 3,
+          "role": "Lowers the foot gently after heel strike"
+        },
+        {
+          "id": "FJ1442",
+          "level": 3,
+          "role": "Absorbs landing; controls knee bend"
+        },
+        {
+          "id": "FJ1443",
+          "level": 3,
+          "role": "Absorbs landing; controls knee bend"
+        },
+        {
+          "id": "FJ1433",
+          "level": 2,
+          "role": "Helps the vasti control the knee"
+        },
+        {
+          "id": "FJ1418",
+          "level": 3,
+          "role": "Extends the hip as body weight lands"
+        },
+        {
+          "id": "FJ1419",
+          "level": 3,
+          "role": "Holds pelvis level as weight lands"
+        },
+        {
+          "id": "FJ1438",
+          "level": 2,
+          "role": "Helps the hip abductors steady the pelvis"
+        },
+        {
+          "id": "FJ1395",
+          "level": 2,
+          "role": "Extends the hip; steadies the knee"
+        },
+        {
+          "id": "FJ1436",
+          "level": 2,
+          "role": "Extends the hip; steadies the knee"
+        },
+        {
+          "id": "FJ1435",
+          "level": 2,
+          "role": "Extends the hip; steadies the knee"
+        },
+        {
+          "id": "FJ1440",
+          "level": 1,
+          "role": "Controls the foot rolling inward"
+        },
+        {
+          "id": "FJ1410",
+          "level": 1,
+          "role": "Steadies the foot and ankle at contact"
+        },
+        {
+          "id": "FJ1437M",
+          "level": 2,
+          "role": "Finishes push-off before toe-off"
+        },
+        {
+          "id": "FJ1394M",
+          "level": 2,
+          "role": "Finishes push-off before toe-off"
+        },
+        {
+          "id": "FJ1397M",
+          "level": 2,
+          "role": "Finishes push-off before toe-off"
+        }
+      ]
+    },
+    {
+      "name": "Mid stance",
+      "muscles": [
+        {
+          "id": "FJ1419",
+          "level": 3,
+          "role": "Keeps pelvis level while standing on one leg"
+        },
+        {
+          "id": "FJ1418",
+          "level": 2,
+          "role": "Keeps the hip extended over the planted foot"
+        },
+        {
+          "id": "FJ1438",
+          "level": 2,
+          "role": "Helps the hip abductors steady the pelvis"
+        },
+        {
+          "id": "FJ1442",
+          "level": 2,
+          "role": "Keeps the knee from buckling under load"
+        },
+        {
+          "id": "FJ1443",
+          "level": 2,
+          "role": "Keeps the knee from buckling under load"
+        },
+        {
+          "id": "FJ1433",
+          "level": 1,
+          "role": "Steadies the knee"
+        },
+        {
+          "id": "FJ1437",
+          "level": 2,
+          "role": "Controls the shin moving forward over the foot"
+        },
+        {
+          "id": "FJ1394",
+          "level": 2,
+          "role": "Controls the shin moving forward over the foot"
+        },
+        {
+          "id": "FJ1397",
+          "level": 2,
+          "role": "Controls the shin moving forward over the foot"
+        },
+        {
+          "id": "FJ1440",
+          "level": 2,
+          "role": "Supports the arch; limits inward rolling"
+        },
+        {
+          "id": "FJ1410",
+          "level": 2,
+          "role": "Steadies the foot; balances tibialis posterior"
+        },
+        {
+          "id": "FJ1395",
+          "level": 1,
+          "role": "Low-level hip and knee steadying"
+        },
+        {
+          "id": "FJ1436",
+          "level": 1,
+          "role": "Low-level hip and knee steadying"
+        },
+        {
+          "id": "FJ1435",
+          "level": 1,
+          "role": "Low-level hip and knee steadying"
+        },
+        {
+          "id": "FJ1439M",
+          "level": 3,
+          "role": "Lifts the foot to clear the ground"
+        },
+        {
+          "id": "FJ1433M",
+          "level": 2,
+          "role": "Starts the swing; limits knee bend"
+        },
+        {
+          "id": "FJ1438M",
+          "level": 2,
+          "role": "Helps bring the swinging leg forward"
+        }
+      ]
+    },
+    {
+      "name": "Late stance",
+      "muscles": [
+        {
+          "id": "FJ1437",
+          "level": 3,
+          "role": "Push-off: points the foot down"
+        },
+        {
+          "id": "FJ1394",
+          "level": 3,
+          "role": "Push-off; helps start knee bend for swing"
+        },
+        {
+          "id": "FJ1397",
+          "level": 3,
+          "role": "Push-off; helps start knee bend for swing"
+        },
+        {
+          "id": "FJ1440",
+          "level": 2,
+          "role": "Supports the arch during push-off"
+        },
+        {
+          "id": "FJ1410",
+          "level": 2,
+          "role": "Steadies the forefoot during push-off"
+        },
+        {
+          "id": "FJ1419",
+          "level": 2,
+          "role": "Keeps the pelvis level until the other foot lands"
+        },
+        {
+          "id": "FJ1395M",
+          "level": 3,
+          "role": "Slows the swinging shank before landing"
+        },
+        {
+          "id": "FJ1436M",
+          "level": 3,
+          "role": "Slows the swinging shank before landing"
+        },
+        {
+          "id": "FJ1435M",
+          "level": 3,
+          "role": "Slows the swinging shank before landing"
+        },
+        {
+          "id": "FJ1422M",
+          "level": 2,
+          "role": "Pulls the thigh forward late in swing"
+        },
+        {
+          "id": "FJ1431M",
+          "level": 2,
+          "role": "Pulls the thigh forward late in swing"
+        },
+        {
+          "id": "FJ1438M",
+          "level": 2,
+          "role": "Steadies the leg before it lands"
+        },
+        {
+          "id": "FJ1439M",
+          "level": 3,
+          "role": "Holds the foot up, then lowers it at landing"
+        },
+        {
+          "id": "FJ1442M",
+          "level": 3,
+          "role": "Absorbs landing; controls knee bend"
+        },
+        {
+          "id": "FJ1443M",
+          "level": 3,
+          "role": "Absorbs landing; controls knee bend"
+        },
+        {
+          "id": "FJ1418M",
+          "level": 3,
+          "role": "Extends the hip as body weight lands"
+        },
+        {
+          "id": "FJ1419M",
+          "level": 3,
+          "role": "Holds pelvis level as weight lands"
+        }
+      ]
+    },
+    {
+      "name": "Swing",
+      "muscles": [
+        {
+          "id": "FJ1439",
+          "level": 3,
+          "role": "Lifts the foot to clear the ground"
+        },
+        {
+          "id": "FJ1433",
+          "level": 2,
+          "role": "Starts the swing; limits knee bend"
+        },
+        {
+          "id": "FJ1422",
+          "level": 2,
+          "role": "Pulls the thigh forward to swing the leg"
+        },
+        {
+          "id": "FJ1431",
+          "level": 2,
+          "role": "Pulls the thigh forward to swing the leg"
+        },
+        {
+          "id": "FJ1434",
+          "level": 1,
+          "role": "Assists hip flexion during swing"
+        },
+        {
+          "id": "FJ1438",
+          "level": 2,
+          "role": "Helps swing the leg; steadies it before landing"
+        },
+        {
+          "id": "FJ1395",
+          "level": 3,
+          "role": "Slows the swinging shank before landing"
+        },
+        {
+          "id": "FJ1436",
+          "level": 3,
+          "role": "Slows the swinging shank before landing"
+        },
+        {
+          "id": "FJ1435",
+          "level": 3,
+          "role": "Slows the swinging shank before landing"
+        },
+        {
+          "id": "FJ1419M",
+          "level": 3,
+          "role": "Keeps pelvis level while standing on one leg"
+        },
+        {
+          "id": "FJ1418M",
+          "level": 2,
+          "role": "Keeps the hip extended over the planted foot"
+        },
+        {
+          "id": "FJ1438M",
+          "level": 2,
+          "role": "Helps the hip abductors steady the pelvis"
+        },
+        {
+          "id": "FJ1442M",
+          "level": 2,
+          "role": "Keeps the knee from buckling under load"
+        },
+        {
+          "id": "FJ1443M",
+          "level": 2,
+          "role": "Keeps the knee from buckling under load"
+        },
+        {
+          "id": "FJ1437M",
+          "level": 3,
+          "role": "Push-off: points the foot down"
+        },
+        {
+          "id": "FJ1394M",
+          "level": 3,
+          "role": "Push-off; helps start knee bend for swing"
+        },
+        {
+          "id": "FJ1397M",
+          "level": 3,
+          "role": "Push-off; helps start knee bend for swing"
+        },
+        {
+          "id": "FJ1440M",
+          "level": 2,
+          "role": "Supports the arch; limits inward rolling"
+        },
+        {
+          "id": "FJ1410M",
+          "level": 2,
+          "role": "Steadies the foot during stance and push-off"
+        }
+      ]
+    }
+  ],
+  "unmapped": [
+    "Multifidus: back muscle active during walking; not in the 3D model",
+    "Internal oblique: abdominal muscle active during walking; not in the 3D model"
+  ],
+  "sources": [
+    "Schmitz A, Silder A, Heiderscheit B, Mahoney J, Thelen DG. Differences in lower-extremity muscular activation during walking between healthy older and young adults. J Electromyogr Kinesiol. 2009;19(6):1085-91. doi:10.1016/j.jelekin.2008.10.008 (PMC3689417)",
+    "Franz JR, Kram R. The effects of grade and speed on leg muscle activations during walking. Gait Posture. 2012;35. doi:10.1016/j.gaitpost.2011.08.025 (PMC3262943)",
+    "Anders C, Patenge S, Sander K, Layher F, Biedermann U, et al. Detailed spatial characterization of superficial hip muscle activation during walking: a multi-electrode surface EMG investigation of the gluteal region in healthy older adults. PLoS One. 2017;12:e0178957. doi:10.1371/journal.pone.0178957 (PMC5459501)",
+    "Jiroumaru T, Hyodo Y, Wachi M, Oka Y, Fujikawa T. Hip flexor muscle activation across gait phases in healthy young adults: effects of step length and cadence adjustments at a constant walking speed. Cureus. 2025;17(5):e84130. doi:10.7759/cureus.84130 (PMC12165825)",
+    "Murley GS, Menz HB, Landorf KB. Foot posture influences the electromyographic activity of selected lower limb muscles during gait. J Foot Ankle Res. 2009;2:35. doi:10.1186/1757-1146-2-35 (PMC2788543)",
+    "Semple R, Murley GS, Woodburn J, Turner DE. Tibialis posterior in health and disease: a review of structure and function with specific reference to electromyographic studies. J Foot Ankle Res. 2009;2:24. doi:10.1186/1757-1146-2-24 (PMC2739849)",
+    "Kao PC, Ferris DP. Motor adaptation during dorsiflexion-assisted walking with a powered orthosis. Gait Posture. 2009;29. doi:10.1016/j.gaitpost.2008.08.014 (PMC2663810)",
+    "Perera CK, Gopalai AA, Ahmad SA, et al. Muscles affecting minimum toe clearance. Front Public Health. 2021;9:612064. doi:10.3389/fpubh.2021.612064 (PMC8200481)",
+    "Péter A, Andersson E, Hegyi A, et al. Comparing surface and fine-wire electromyography activity of lower leg muscles at different walking speeds. Front Physiol. 2019;10:1283. doi:10.3389/fphys.2019.01283 (PMC6796797)",
+    "Crawford R, Gizzi L, Dieterich A, Ni Mhuiris Á, et al. Age-related changes in trunk muscle activity and spinal and lower limb kinematics during gait. PLoS One. 2018;13:e0206514. doi:10.1371/journal.pone.0206514 (PMC6224053)"
+  ]
+}
