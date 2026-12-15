@@ -1,7 +1,174 @@
 {
   "action": "Running",
-  "assumptions": "Healthy adult running at a steady, comfortable pace of about 3 m/s (11 km/h) on level ground. The sources tested between 2.5 and 3.5 m/s. Phases follow the right leg: early stance 0-15% of the stride (foot contact to deepest knee bend), late stance 15-40% (push-off to toe-off), early swing 40-70% (both feet off the ground, then the leg swings forward), late swing 70-100% (the leg slows and gets ready to land). Toe-off is assumed near 40% of the stride; it moves earlier at faster speeds. Left-leg muscles assume a symmetrical stride, half a stride behind the right; because the phases are not equal in length, the left side is approximate. Levels compare muscles within this action, not effort against maximum. Gluteus medius is rated 3 in early stance because it is the main muscle holding the pelvis level, even though that role is stabilizing. Foot strike (heel, midfoot or forefoot) changes calf and shin activity; no particular strike is assumed. Iliacus and psoas major were not measured in any source opened (they need wire electrodes); their swing role is based on one source's discussion, so it is uncertain. Rectus femoris shows only low activity around toe-off in the sources, so it is not listed in early swing. Trunk and arm muscles are left out, although the back muscles are active in early swing.",
+  "assumptions": "Healthy adult running at a steady, comfortable pace of about 3 m/s (11 km/h) on level ground. The sources tested between 2.5 and 3.5 m/s. Phases follow the right leg: early stance 0-15% of the stride (foot contact to deepest knee bend), late stance 15-40% (push-off to toe-off), early swing 40-70% (both feet off the ground, then the leg swings forward), late swing 70-100% (the leg slows and gets ready to land). Toe-off is assumed near 40% of the stride; it moves earlier at faster speeds. Left-leg muscles assume a symmetrical stride, half a stride behind the right; because the phases are not equal in length, the left side is approximate. Levels compare muscles within this action, not effort against maximum. Gluteus medius is rated 3 in early stance because it is the main muscle holding the pelvis level, even though that role is stabilizing. Foot strike (heel, midfoot or forefoot) changes calf and shin activity; no particular strike is assumed. Iliacus and psoas major were not measured in any source opened (they need wire electrodes); their swing role is based on one source's discussion, so it is uncertain. Rectus femoris shows only low activity around toe-off in the sources, so it is not listed in early swing. Trunk and arm muscles are left out, although the back muscles are active in early swing. Animation: stance-phase angles (hip from about 26° bent at landing to straight at toe-off, knee bending to about 33° by 15% of the stride, ankle from 8° up to 14.5° pointed at toe-off) follow experienced runners at 3.3 m/s (Quan 2021, Table 3). Swing-phase angles (knee bending to about 90°, hip to about 35°) and the arm swing with elbows bent are illustrative: no source opened gave them. It plays in slow motion, 4 seconds per stride, running in place.",
   "phaseLabel": "right leg",
+  "motion": {
+    "cycleSeconds": 4,
+    "phaseStarts": [
+      0,
+      0.15,
+      0.4,
+      0.7
+    ],
+    "curves": {
+      "hipR": [
+        [
+          0,
+          26
+        ],
+        [
+          0.4,
+          -2
+        ],
+        [
+          0.82,
+          35
+        ]
+      ],
+      "hipL": [
+        [
+          0.32,
+          35
+        ],
+        [
+          0.5,
+          26
+        ],
+        [
+          0.9,
+          -2
+        ]
+      ],
+      "kneeR": [
+        [
+          0,
+          8
+        ],
+        [
+          0.15,
+          33
+        ],
+        [
+          0.38,
+          12
+        ],
+        [
+          0.65,
+          90
+        ],
+        [
+          0.92,
+          12
+        ]
+      ],
+      "kneeL": [
+        [
+          0.15,
+          90
+        ],
+        [
+          0.42,
+          12
+        ],
+        [
+          0.5,
+          8
+        ],
+        [
+          0.65,
+          33
+        ],
+        [
+          0.88,
+          12
+        ]
+      ],
+      "ankleR": [
+        [
+          0,
+          2
+        ],
+        [
+          0.2,
+          8
+        ],
+        [
+          0.4,
+          -14.5
+        ],
+        [
+          0.65,
+          5
+        ],
+        [
+          0.95,
+          2
+        ]
+      ],
+      "ankleL": [
+        [
+          0.15,
+          5
+        ],
+        [
+          0.45,
+          2
+        ],
+        [
+          0.5,
+          2
+        ],
+        [
+          0.7,
+          8
+        ],
+        [
+          0.9,
+          -14.5
+        ]
+      ],
+      "shoulderR": [
+        [
+          0.0,
+          20
+        ],
+        [
+          0.5,
+          -20
+        ]
+      ],
+      "shoulderL": [
+        [
+          0.0,
+          -20
+        ],
+        [
+          0.5,
+          20
+        ]
+      ],
+      "elbowR": [
+        [
+          0.0,
+          80
+        ],
+        [
+          0.5,
+          80
+        ]
+      ],
+      "elbowL": [
+        [
+          0.0,
+          80
+        ],
+        [
+          0.5,
+          80
+        ]
+      ]
+    }
+  },
   "phases": [
     {
       "name": "Early stance",
@@ -332,6 +499,7 @@
     "Moltó IN, Albiach JP, Amer-Cuenca JJ, Segura-Ortí E, Gabriel W, Martínez-Gramage J. Wearable sensors detect differences between the sexes in lower limb electromyographic activity and pelvis 3D kinematics during running. Sensors (Basel). 2020;20(22):6478. doi:10.3390/s20226478 (PMC7697594)",
     "Schlink BR, Nordin AD, Ferris DP. Human myoelectric spatial patterns differ among lower limb muscles and locomotion speeds. Physiol Rep. 2020;8(23):e14652. doi:10.14814/phy2.14652 (PMC7718836)",
     "Mohr M, von Tscharner V, Nigg S, Nigg BM. Systematic reduction of leg muscle activity throughout a standard assessment of running footwear. J Sport Health Sci. 2022;11(3). doi:10.1016/j.jshs.2021.01.003 (PMC9189700)",
-    "Shi S, Ni X, Ieong L, Li L, Liu Y. Comparison of time-frequency characteristics of lower limb EMG signals among different foot strike patterns during running using the EEMD algorithm. Life (Basel). 2025;15(9):1386. doi:10.3390/life15091386 (PMC12471321)"
+    "Shi S, Ni X, Ieong L, Li L, Liu Y. Comparison of time-frequency characteristics of lower limb EMG signals among different foot strike patterns during running using the EEMD algorithm. Life (Basel). 2025;15(9):1386. doi:10.3390/life15091386 (PMC12471321)",
+    "Quan W, Ren F, Sun D, Fekete G, He Y. Do novice runners show greater changes in biomechanical parameters? Appl Bionics Biomech. 2021;2021:8894636. doi:10.1155/2021/8894636 (PMC7801088). Table 3: stance-phase joint angles, used for the animation only"
   ]
 }
