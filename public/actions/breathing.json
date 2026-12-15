@@ -1,0 +1,92 @@
+{
+  "action": "Breathing",
+  "assumptions": "Quiet breathing at rest: a healthy adult sitting upright and relaxed, breathing through the nose with no extra effort. Two phases: inhale and exhale. Both sides of the body work the same, so left and right muscles are listed together. Breathing in is active; breathing out at rest is passive, as the lungs and chest wall spring back, so the exhale phase lists no muscles. The parasternal intercostals (the part next to the breastbone that is active at rest) have no separate piece in the 3D model, so they are shown on the whole internal intercostal muscle; the side parts of that muscle work only in forced breathing out. Genioglossus data come from people lying down; its activity upright may be lower. Left out because they work only when breathing is harder (exercise, deep or forced breaths): sternocleidomastoid, pectoralis minor and the abdominal muscles. Levatores costarum and the throat muscles were not checked in the sources opened, so they are left out.",
+  "phases": [
+    {
+      "name": "Inhale",
+      "muscles": [
+        {
+          "id": "FJ3131",
+          "level": 3,
+          "role": "Main breathing muscle; flattens to pull air in"
+        },
+        {
+          "id": "FJ1455",
+          "level": 2,
+          "role": "Parasternal part lifts the upper ribs"
+        },
+        {
+          "id": "FJ1455M",
+          "level": 2,
+          "role": "Parasternal part lifts the upper ribs"
+        },
+        {
+          "id": "FJ1451",
+          "level": 2,
+          "role": "Helps lift the ribs; low activity at rest"
+        },
+        {
+          "id": "FJ1451M",
+          "level": 2,
+          "role": "Helps lift the ribs; low activity at rest"
+        },
+        {
+          "id": "FJ1592",
+          "level": 2,
+          "role": "Lifts the top ribs; light activity at rest"
+        },
+        {
+          "id": "FJ1593",
+          "level": 2,
+          "role": "Lifts the top ribs; light activity at rest"
+        },
+        {
+          "id": "FJ1594",
+          "level": 2,
+          "role": "Lifts the top ribs; light activity at rest"
+        },
+        {
+          "id": "FJ1570",
+          "level": 2,
+          "role": "Lifts the top ribs; light activity at rest"
+        },
+        {
+          "id": "FJ1571",
+          "level": 2,
+          "role": "Lifts the top ribs; light activity at rest"
+        },
+        {
+          "id": "FJ1572",
+          "level": 2,
+          "role": "Lifts the top ribs; light activity at rest"
+        },
+        {
+          "id": "FJ2750",
+          "level": 1,
+          "role": "Holds the tongue forward to keep the airway open"
+        },
+        {
+          "id": "FJ2738",
+          "level": 1,
+          "role": "Holds the tongue forward to keep the airway open"
+        }
+      ]
+    },
+    {
+      "name": "Exhale",
+      "note": "No muscles push air out at rest: the lungs and chest wall spring back on their own.",
+      "muscles": []
+    }
+  ],
+  "unmapped": [
+    "Transversus abdominis: may show slight activity when breathing out at rest; not in the 3D model"
+  ],
+  "sources": [
+    "Rodrigues A, Janssens L, Langer D, et al. Semi-automated detection of the timing of respiratory muscle activity: validation and first application. Front Physiol. 2022;12:794598. doi:10.3389/fphys.2021.794598 (PMC8762204)",
+    "Matsumura U, Rodrigues A, Mori T, et al. Timing of activation of different inspiratory muscles during incremental inspiratory loading in healthy adults: a cross-sectional study. Can J Respir Ther. 2025;61:143022. doi:10.29390/001c.143022 (PMC12357601)",
+    "Domnik NJ, Walsted ES, Langer D. Clinical utility of measuring inspiratory neural drive during cardiopulmonary exercise testing (CPET). Front Med. 2020;7:483. doi:10.3389/fmed.2020.00483 (PMC7530180)",
+    "Shi ZH, Jonkman A, de Vries H, Jansen D, Ottenheijm C, Girbes A, Spoelstra-de Man A, Zhou JX, Brochard L, Heunks L. Expiratory muscle dysfunction in critically ill patients: towards improved understanding. Intensive Care Med. 2019;45(8). doi:10.1007/s00134-019-05664-4 (PMC6667683)",
+    "Tuinman PR, Jonkman AH, Dres M, et al. Respiratory muscle ultrasonography: methodology, basic and advanced principles and clinical applications in ICU and ED patients, a narrative review. Intensive Care Med. 2020;46(4). doi:10.1007/s00134-019-05892-8 (PMC7103016)",
+    "Kwan BCH, McBain RA, Luu BL, Butler JE, Bilston LE, Gandevia SC. Influence of respiratory mechanics and drive on genioglossus movement under ultrasound imaging. PLoS One. 2018;13(4):e0195884. doi:10.1371/journal.pone.0195884 (PMC5901985)"
+  ]
+}
