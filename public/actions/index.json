@@ -12,7 +12,8 @@
     },
     {
       "id": "running",
-      "name": "Running"
+      "name": "Running",
+      "file": "running.json"
     },
     {
       "id": "swimming",
