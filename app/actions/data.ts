@@ -3,13 +3,22 @@
  * The viewer only reads these files, so actions can be added (or served from an API later)
  * without changing viewer code. Set VITE_ACTIONS_URL to load them from another base URL.
  */
+/** Channels an action can animate (the rig in app/motion.ts reads them in this order). `breath` is 0-1; joints are degrees. */
+export const MOTION_CHANNELS = ['breath', 'hipR', 'kneeR', 'ankleR', 'hipL', 'kneeL', 'ankleL', 'shoulderR', 'elbowR', 'shoulderL', 'elbowL'] as const;
+
 export type Level = 1 | 2 | 3;
+/**
+ * Optional animation. `cycleSeconds`: length of one cycle. `phaseStarts`: where each phase starts, as a
+ * fraction of the cycle (first is 0). `curves`: keyframes [fraction, value] per channel in app/motion.ts
+ * (joint angles in degrees, `breath` 0 to 1), eased between keys and looping at 1.
+ */
+export interface ActionMotion {cycleSeconds: number; phaseStarts: number[]; curves: Record<string, [number, number][]>; note?: string}
 export interface ActionMuscle {id: string; level: Level; role: string}
 /** `note` is optional text shown with the phase, e.g. why no muscles are listed. */
 export interface ActionPhase {name: string; muscles: ActionMuscle[]; note?: string}
 /** `phaseLabel` is optional text after the phase counter, e.g. "right leg".
  * `activeOnly: true` starts with inactive muscles hidden, for actions whose muscles lie deep. */
-export interface ActionData {action: string; assumptions: string; phaseLabel?: string; activeOnly?: boolean; phases: ActionPhase[]; unmapped: string[]; sources: string[]}
+export interface ActionData {action: string; assumptions: string; phaseLabel?: string; activeOnly?: boolean; motion?: ActionMotion; phases: ActionPhase[]; unmapped: string[]; sources: string[]}
 /** An entry in index.json. An entry without `file` is shown as "Coming soon". */
 export interface ActionIndexEntry {id: string; name: string; file?: string; description?: string}
 export interface ActionIndex {actions: ActionIndexEntry[]}
@@ -55,7 +64,8 @@ export function parseAction(input: unknown): ActionData {
   };
   if (d.phaseLabel !== undefined && typeof d.phaseLabel !== 'string') fail('"phaseLabel" must be a string');
   if (d.activeOnly !== undefined && typeof d.activeOnly !== 'boolean') fail('"activeOnly" must be true or false');
-  return {action: d.action as string, assumptions: d.assumptions as string, ...(isText(d.phaseLabel) ? {phaseLabel: d.phaseLabel} : {}), ...(d.activeOnly ? {activeOnly: true} : {}), phases, unmapped: list('unmapped'), sources: list('sources')};
+  const motion = d.motion === undefined ? undefined : parseMotion(d.motion, phases.length);
+  return {action: d.action as string, assumptions: d.assumptions as string, ...(isText(d.phaseLabel) ? {phaseLabel: d.phaseLabel} : {}), ...(d.activeOnly ? {activeOnly: true} : {}), ...(motion ? {motion} : {}), phases, unmapped: list('unmapped'), sources: list('sources')};
 }
 
 export function parseIndex(input: unknown): ActionIndex {
@@ -72,3 +82,35 @@ export function phaseColors(phase: ActionPhase | undefined, muscleIds: Iterable<
   for (const m of phase?.muscles ?? []) if (m.id in colors) colors[m.id] = levelInfo(m.level)!.color;
   return colors;
 }
+
+function parseMotion(input: unknown, phaseCount: number): ActionMotion {
+  const m = input as ActionMotion;
+  if (!m || typeof m !== 'object') fail('"motion" must be an object');
+  if (!(m.cycleSeconds > 0)) fail('"motion.cycleSeconds" must be a positive number');
+  const starts = m.phaseStarts;
+  if (!Array.isArray(starts) || starts.length !== phaseCount || starts[0] !== 0 || starts.some((s, i) => typeof s !== 'number' || s >= 1 || (i > 0 && s <= starts[i - 1])))
+    fail('"motion.phaseStarts" needs one rising fraction per phase, starting at 0 and below 1');
+  if (!m.curves || typeof m.curves !== 'object') fail('"motion.curves" must be an object');
+  for (const [name, keys] of Object.entries(m.curves)) {
+    if (!(MOTION_CHANNELS as readonly string[]).includes(name)) fail(`"motion.curves.${name}" is not a known channel (${MOTION_CHANNELS.join(', ')})`);
+    if (!Array.isArray(keys) || !keys.length || keys.some((k, i) => !Array.isArray(k) || k.length !== 2 || !k.every(Number.isFinite) || k[0] < 0 || k[0] > 1 || (i > 0 && k[0] <= keys[i - 1][0])))
+      fail(`"motion.curves.${name}" needs [fraction, value] keys with rising fractions from 0 to 1`);
+  }
+  return {cycleSeconds: m.cycleSeconds, phaseStarts: starts, curves: m.curves, ...(typeof m.note === 'string' ? {note: m.note} : {})};
+}
+
+/** Channel values at cycle fraction t (0-1), eased between keyframes and wrapping around the loop. */
+export function motionValues(motion: ActionMotion, t: number, out: Float32Array) {
+  out.fill(0);
+  MOTION_CHANNELS.forEach((name, c) => {
+    const keys = motion.curves[name]; if (!keys) return;
+    let i = keys.findIndex(k => k[0] > t); if (i < 0) i = keys.length; // next key index
+    const a = keys[(i - 1 + keys.length) % keys.length], b = keys[i % keys.length];
+    const ta = i === 0 ? a[0] - 1 : a[0], tb = i === keys.length ? b[0] + 1 : b[0];
+    const u = tb > ta ? (t - ta) / (tb - ta) : 0;
+    out[c] = a[1] + (b[1] - a[1]) * (1 - Math.cos(Math.PI * u)) / 2;
+  });
+}
+/** Which phase a cycle fraction falls in, and the pose shown for a phase when stepping while paused (85% through it). */
+export const phaseAt = (motion: ActionMotion, t: number) => { let i = 0; motion.phaseStarts.forEach((s, j) => { if (t >= s) i = j; }); return i; };
+export const phaseMiddle = (motion: ActionMotion, i: number) => { const s = motion.phaseStarts, end = i + 1 < s.length ? s[i + 1] : 1; return s[i] + (end - s[i]) * 0.85; };

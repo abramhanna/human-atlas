@@ -1,7 +1,174 @@
 {
   "action": "Walking",
-  "assumptions": "Healthy adult walking on level ground at a comfortable, self-selected pace, about 1.3 m/s (4.7 km/h). Phases follow the right leg: early stance 0-10% of the stride (heel strike to foot flat), mid stance 10-30%, late stance 30-60% (heel rise to toe-off), swing 60-100%. Left-leg muscles assume a symmetrical gait, half a stride behind the right. Levels compare muscles within this action, not effort against maximum. Gluteus medius is rated 3 in stance because it is the main muscle holding the pelvis level, even though that role is stabilizing. Trunk and arm muscles are left out because the sources opened did not give their timing.",
+  "assumptions": "Healthy adult walking on level ground at a comfortable, self-selected pace, about 1.3 m/s (4.7 km/h). Phases follow the right leg: early stance 0-10% of the stride (heel strike to foot flat), mid stance 10-30%, late stance 30-60% (heel rise to toe-off), swing 60-100%. Left-leg muscles assume a symmetrical gait, half a stride behind the right. Levels compare muscles within this action, not effort against maximum. Gluteus medius is rated 3 in stance because it is the main muscle holding the pelvis level, even though that role is stabilizing. Trunk and arm muscles are left out because the sources opened did not give their timing. Animation: joint angles follow a published table of normal hip, knee and ankle angles for these same phases (Brunnekreef 2005, Table 3), eased between phases. It plays in slow motion, 4 seconds per stride (a real stride takes about a second), so the colour changes can be followed. The body walks in place, as on a treadmill; pelvis and arm swing are not animated.",
   "phaseLabel": "right leg",
+  "motion": {
+    "cycleSeconds": 4,
+    "phaseStarts": [
+      0,
+      0.1,
+      0.3,
+      0.6
+    ],
+    "curves": {
+      "hipR": [
+        [
+          0,
+          25
+        ],
+        [
+          0.3,
+          0
+        ],
+        [
+          0.5,
+          -10
+        ],
+        [
+          0.6,
+          0
+        ],
+        [
+          0.7,
+          15
+        ],
+        [
+          0.85,
+          25
+        ]
+      ],
+      "hipL": [
+        [
+          0.0,
+          -10
+        ],
+        [
+          0.1,
+          0
+        ],
+        [
+          0.2,
+          15
+        ],
+        [
+          0.35,
+          25
+        ],
+        [
+          0.5,
+          25
+        ],
+        [
+          0.8,
+          0
+        ]
+      ],
+      "kneeR": [
+        [
+          0,
+          0
+        ],
+        [
+          0.1,
+          20
+        ],
+        [
+          0.3,
+          0
+        ],
+        [
+          0.6,
+          40
+        ],
+        [
+          0.7,
+          60
+        ],
+        [
+          0.97,
+          0
+        ]
+      ],
+      "kneeL": [
+        [
+          0.1,
+          40
+        ],
+        [
+          0.2,
+          60
+        ],
+        [
+          0.47,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          0.6,
+          20
+        ],
+        [
+          0.8,
+          0
+        ]
+      ],
+      "ankleR": [
+        [
+          0,
+          0
+        ],
+        [
+          0.08,
+          -10
+        ],
+        [
+          0.3,
+          10
+        ],
+        [
+          0.6,
+          -20
+        ],
+        [
+          0.7,
+          -10
+        ],
+        [
+          0.9,
+          0
+        ]
+      ],
+      "ankleL": [
+        [
+          0.1,
+          -20
+        ],
+        [
+          0.2,
+          -10
+        ],
+        [
+          0.4,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          0.58,
+          -10
+        ],
+        [
+          0.8,
+          10
+        ]
+      ]
+    }
+  },
   "phases": [
     {
       "name": "Early stance",
@@ -378,6 +545,7 @@
     "Kao PC, Ferris DP. Motor adaptation during dorsiflexion-assisted walking with a powered orthosis. Gait Posture. 2009;29. doi:10.1016/j.gaitpost.2008.08.014 (PMC2663810)",
     "Perera CK, Gopalai AA, Ahmad SA, et al. Muscles affecting minimum toe clearance. Front Public Health. 2021;9:612064. doi:10.3389/fpubh.2021.612064 (PMC8200481)",
     "Péter A, Andersson E, Hegyi A, et al. Comparing surface and fine-wire electromyography activity of lower leg muscles at different walking speeds. Front Physiol. 2019;10:1283. doi:10.3389/fphys.2019.01283 (PMC6796797)",
-    "Crawford R, Gizzi L, Dieterich A, Ni Mhuiris Á, et al. Age-related changes in trunk muscle activity and spinal and lower limb kinematics during gait. PLoS One. 2018;13:e0206514. doi:10.1371/journal.pone.0206514 (PMC6224053)"
+    "Crawford R, Gizzi L, Dieterich A, Ni Mhuiris Á, et al. Age-related changes in trunk muscle activity and spinal and lower limb kinematics during gait. PLoS One. 2018;13:e0206514. doi:10.1371/journal.pone.0206514 (PMC6224053)",
+    "Brunnekreef JJ, van Uden CJ, van Moorsel S, Kooloos JG. Reliability of videotaped observational gait analysis in patients with orthopedic impairments. BMC Musculoskelet Disord. 2005;6:17. doi:10.1186/1471-2474-6-17 (PMC555760). Table 3: normal joint angles by gait phase, used for the animation only"
   ]
 }

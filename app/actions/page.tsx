@@ -1,9 +1,9 @@
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import {ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,Eye,EyeOff,Info,ListOrdered,Pause,Play,X} from 'lucide-react';
+import {Activity,ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,Eye,EyeOff,Info,ListOrdered,Pause,Play,X} from 'lucide-react';
 import {Sheet,SheetContent,SheetTitle,SheetDescription} from '@/components/ui/sheet';
 import AnatomyScene from '../scene';
 import type {Atlas,Part,SceneState,SystemId,View} from '../anatomy';
-import {ACTIONS_BASE,INACTIVE_COLOR,LEVELS,levelInfo,parseAction,parseIndex,phaseColors,type ActionData,type ActionIndexEntry,type ActionMuscle} from './data';
+import {MOTION_CHANNELS,motionValues,phaseAt,phaseMiddle,ACTIONS_BASE,INACTIVE_COLOR,LEVELS,levelInfo,parseAction,parseIndex,phaseColors,type ActionData,type ActionIndexEntry,type ActionMuscle} from './data';
 import './actions.css';
 
 const MODEL_URL='/models/actions/atlas.json';
@@ -18,7 +18,7 @@ export default function ActionsPage(){
  const [atlas,setAtlas]=useState<Atlas|null>(null),[progress,setProgress]=useState(0),[error,setError]=useState('');
  const [index,setIndex]=useState<ActionIndexEntry[]>([]),[actionId,setActionId]=useState<string|null>(null),[action,setAction]=useState<ActionData|null>(null),[actionError,setActionError]=useState('');
  const [phase,setPhase]=useState(0),[playing,setPlaying]=useState(false),[selectedId,setSelectedId]=useState<string|null>(null);
- const [view,setView]=useState<View>('front'),[reset,setReset]=useState(0),[about,setAbout]=useState(false),[listOpen,setListOpen]=useState(false),[activeOnly,setActiveOnly]=useState(false);
+ const [view,setView]=useState<View>('front'),[reset,setReset]=useState(0),[about,setAbout]=useState(false),[listOpen,setListOpen]=useState(false),[activeOnly,setActiveOnly]=useState(false),[motionOn,setMotionOn]=useState(true);
  const detailTitle=useRef<HTMLHeadingElement>(null),aboutTitle=useRef<HTMLHeadingElement>(null),headerRef=useRef<HTMLElement>(null),pickerRef=useRef<HTMLElement>(null),dockRef=useRef<HTMLElement>(null);
  const [insets,setInsets]=useState({top:16,bottom:200});
  // Tell the scene how much of the screen the controls cover, so the whole body stays in view.
@@ -38,7 +38,7 @@ export default function ActionsPage(){
   return()=>abort.abort();},[]);
  const entry=index.find(a=>a.id===actionId);
  useEffect(()=>{if(!entry?.file)return;const abort=new AbortController();setAction(null);setActionError('');setPhase(0);setPlaying(false);
-  getJson(ACTIONS_BASE+entry.file,abort.signal).then(d=>{const a=parseAction(d);setAction(a);setActiveOnly(!!a.activeOnly);}).catch(e=>{if(e.name!=='AbortError')setActionError(e.message);});
+  getJson(ACTIONS_BASE+entry.file,abort.signal).then(d=>{const a=parseAction(d);setAction(a);setActiveOnly(!!a.activeOnly);setMotionOn(true);}).catch(e=>{if(e.name!=='AbortError')setActionError(e.message);});
   return()=>abort.abort();},[entry?.file]);
 
  const parts=useMemo(()=>new Map(atlas?.parts.map(p=>[p.id,p])),[atlas]);
@@ -52,15 +52,27 @@ export default function ActionsPage(){
  useEffect(()=>{if(missing.length)console.warn(`Action "${action?.action}": ${missing.length} muscle id(s) not in the model were skipped:`,missing);},[missing,action]);
 
  const phaseCount=action?.phases.length??0;
+ // Motion: one clock drives both the body's movement and which phase (colours) is shown.
+ const motion=motionOn?action?.motion:undefined;
+ const motionState=useMemo(()=>({values:new Float32Array(MOTION_CHANNELS.length)}),[]);
+ const cycle=useRef(0),clockPhase=useRef(-1);
+ useEffect(()=>{if(!motion)return;cycle.current=phaseMiddle(motion,Math.min(phase,motion.phaseStarts.length-1));clockPhase.current=phase;motionValues(motion,cycle.current,motionState.values);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[motion]);
+ useEffect(()=>{if(motion&&phase!==clockPhase.current){cycle.current=phaseMiddle(motion,phase);clockPhase.current=phase;motionValues(motion,cycle.current,motionState.values);}},[phase,motion,motionState]);
+ useEffect(()=>{if(!motion||!playing)return;let frame=0,last=performance.now();
+  const tick=(now:number)=>{cycle.current=(cycle.current+Math.min(now-last,100)/1000/motion.cycleSeconds)%1;last=now;motionValues(motion,cycle.current,motionState.values);
+   const ph=phaseAt(motion,cycle.current);if(ph!==clockPhase.current){clockPhase.current=ph;setPhase(ph);}frame=requestAnimationFrame(tick);};
+  frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);},[motion,playing,motionState]);
  const step=useCallback((d:number)=>{if(!phaseCount)return;setPhase(p=>(p+d+phaseCount)%phaseCount);},[phaseCount]);
- useEffect(()=>{if(!playing||!phaseCount)return;const t=setInterval(()=>step(1),PHASE_MS);return()=>clearInterval(t);},[playing,phaseCount,step]);
+ useEffect(()=>{if(!playing||!phaseCount||motion)return;const t=setInterval(()=>step(1),PHASE_MS);return()=>clearInterval(t);},[playing,phaseCount,step,motion]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement||about)return;
    if(e.key==='ArrowRight'){e.preventDefault();setPlaying(false);step(1);}else if(e.key==='ArrowLeft'){e.preventDefault();setPlaying(false);step(-1);}
    else if(e.key===' '&&!(e.target instanceof HTMLButtonElement)){e.preventDefault();setPlaying(p=>!p);}else if(e.key==='Escape'){setSelectedId(null);setListOpen(false);}};
   window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[step,about]);
 
  const selected=useMemo(()=>selectedId?[selectedId]:NO_SELECTION,[selectedId]);
- const sceneState=useMemo<SceneState>(()=>({explode:0,visible:VISIBLE,selected,isolate:false,view,rotate:false,reset,colors,insets,hidden,inspectorOpen:false}),[selected,view,reset,colors,insets,hidden]);
+ const sceneState=useMemo<SceneState>(()=>({explode:0,visible:VISIBLE,selected,isolate:false,view,rotate:false,reset,colors,insets,hidden,motion:motion?motionState:undefined,inspectorOpen:false}),[selected,view,reset,colors,insets,hidden,motion,motionState]);
  const select=useCallback((id:string)=>{setSelectedId(id);setListOpen(false);},[]);
  const selectedPart=selectedId?parts.get(selectedId):undefined;
  const activeHere=(id:string)=>current?.muscles.find(m=>m.id===id);
@@ -77,7 +89,8 @@ export default function ActionsPage(){
   <button className="ax-icon ax-info glass" aria-label="Sources, credits and notes" title="Sources, credits and notes" onClick={()=>setAbout(true)}><Info size={18}/></button>
 
   <nav className="ax-views glass" aria-label="Camera view">{VIEWS.map(v=><button key={v.id} className={view===v.id?'active':''} aria-pressed={view===v.id} aria-label={v.name} title={v.name} onClick={()=>{setView(v.id);setReset(r=>r+1);}}>{v.label}</button>)}
-   <button className={`ax-only ${activeOnly?'active':''}`} aria-pressed={activeOnly} aria-label="Show only active muscles" title={activeOnly?'Showing only active muscles':'Show only active muscles'} onClick={()=>setActiveOnly(a=>!a)}>{activeOnly?<EyeOff size={16}/>:<Eye size={16}/>}<span className="ax-desktop">Active only</span></button></nav>
+   <button className={`ax-only ${activeOnly?'active':''}`} aria-pressed={activeOnly} aria-label="Show only active muscles" title={activeOnly?'Showing only active muscles':'Show only active muscles'} onClick={()=>setActiveOnly(a=>!a)}>{activeOnly?<EyeOff size={16}/>:<Eye size={16}/>}<span className="ax-desktop">Active only</span></button>
+   {action?.motion&&<button className={`ax-only ${motionOn?'active':''}`} aria-pressed={motionOn} aria-label="Animate the body" title={motionOn?'Body moves with the phases':'Body stays still'} onClick={()=>setMotionOn(m=>!m)}><Activity size={16}/><span className="ax-desktop">Motion</span></button>}</nav>
 
   <section className={`ax-panel glass ${listOpen?'open':''}`} aria-label="Active muscles in this phase">
    <div className="ax-panel-head"><div><div className="eyebrow">{action?.action??'ACTION'}</div><h2>{current?.name??'…'}</h2></div><button className="ax-icon ax-mobile" aria-label="Close muscle list" onClick={()=>setListOpen(false)}><X size={18}/></button></div>
