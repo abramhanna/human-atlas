@@ -1,0 +1,337 @@
+{
+  "action": "Running",
+  "assumptions": "Healthy adult running at a steady, comfortable pace of about 3 m/s (11 km/h) on level ground. The sources tested between 2.5 and 3.5 m/s. Phases follow the right leg: early stance 0-15% of the stride (foot contact to deepest knee bend), late stance 15-40% (push-off to toe-off), early swing 40-70% (both feet off the ground, then the leg swings forward), late swing 70-100% (the leg slows and gets ready to land). Toe-off is assumed near 40% of the stride; it moves earlier at faster speeds. Left-leg muscles assume a symmetrical stride, half a stride behind the right; because the phases are not equal in length, the left side is approximate. Levels compare muscles within this action, not effort against maximum. Gluteus medius is rated 3 in early stance because it is the main muscle holding the pelvis level, even though that role is stabilizing. Foot strike (heel, midfoot or forefoot) changes calf and shin activity; no particular strike is assumed. Iliacus and psoas major were not measured in any source opened (they need wire electrodes); their swing role is based on one source's discussion, so it is uncertain. Rectus femoris shows only low activity around toe-off in the sources, so it is not listed in early swing. Trunk and arm muscles are left out, although the back muscles are active in early swing.",
+  "phaseLabel": "right leg",
+  "phases": [
+    {
+      "name": "Early stance",
+      "muscles": [
+        {
+          "id": "FJ1442",
+          "level": 3,
+          "role": "Absorbs the landing and keeps the knee from buckling"
+        },
+        {
+          "id": "FJ1443",
+          "level": 3,
+          "role": "Absorbs the landing and keeps the knee from buckling"
+        },
+        {
+          "id": "FJ1441",
+          "level": 3,
+          "role": "Absorbs the landing and keeps the knee from buckling"
+        },
+        {
+          "id": "FJ1437",
+          "level": 3,
+          "role": "Brakes the ankle and supports body weight"
+        },
+        {
+          "id": "FJ1418",
+          "level": 3,
+          "role": "Controls the hip as the body lands"
+        },
+        {
+          "id": "FJ1419",
+          "level": 3,
+          "role": "Holds the pelvis level on one leg"
+        },
+        {
+          "id": "FJ1433",
+          "level": 2,
+          "role": "Helps the other thigh muscles absorb the landing"
+        },
+        {
+          "id": "FJ1397",
+          "level": 2,
+          "role": "Supports the ankle as weight comes on"
+        },
+        {
+          "id": "FJ1394",
+          "level": 2,
+          "role": "Supports the ankle as weight comes on"
+        },
+        {
+          "id": "FJ1439",
+          "level": 1,
+          "role": "Steadies the ankle at foot contact"
+        },
+        {
+          "id": "FJ1395",
+          "level": 1,
+          "role": "Steadies the knee and hip at landing"
+        },
+        {
+          "id": "FJ1436",
+          "level": 1,
+          "role": "Steadies the knee and hip at landing"
+        },
+        {
+          "id": "FJ1435",
+          "level": 1,
+          "role": "Steadies the knee and hip at landing"
+        },
+        {
+          "id": "FJ1422M",
+          "level": 2,
+          "role": "Swings the thigh forward"
+        },
+        {
+          "id": "FJ1431M",
+          "level": 2,
+          "role": "Swings the thigh forward"
+        },
+        {
+          "id": "FJ1439M",
+          "level": 2,
+          "role": "Lifts the foot to clear the ground"
+        }
+      ]
+    },
+    {
+      "name": "Late stance",
+      "muscles": [
+        {
+          "id": "FJ1437",
+          "level": 3,
+          "role": "Main push-off muscle; drives the body forward"
+        },
+        {
+          "id": "FJ1397",
+          "level": 3,
+          "role": "Pushes off through the ankle"
+        },
+        {
+          "id": "FJ1394",
+          "level": 2,
+          "role": "Pushes off through the ankle"
+        },
+        {
+          "id": "FJ1395M",
+          "level": 3,
+          "role": "Slows the swinging lower leg before landing"
+        },
+        {
+          "id": "FJ1436M",
+          "level": 3,
+          "role": "Slows the swinging lower leg before landing"
+        },
+        {
+          "id": "FJ1435M",
+          "level": 3,
+          "role": "Slows the swinging lower leg before landing"
+        },
+        {
+          "id": "FJ1402M",
+          "level": 2,
+          "role": "Works with the hamstrings to pull the leg back"
+        },
+        {
+          "id": "FJ1418M",
+          "level": 2,
+          "role": "Switches on early to prepare the hip for landing"
+        },
+        {
+          "id": "FJ1419M",
+          "level": 2,
+          "role": "Switches on early to steady the pelvis at landing"
+        },
+        {
+          "id": "FJ1442M",
+          "level": 2,
+          "role": "Switches on early to stiffen the knee for landing"
+        },
+        {
+          "id": "FJ1443M",
+          "level": 2,
+          "role": "Switches on early to stiffen the knee for landing"
+        },
+        {
+          "id": "FJ1439M",
+          "level": 2,
+          "role": "Sets the foot for landing"
+        },
+        {
+          "id": "FJ1397M",
+          "level": 1,
+          "role": "Calf switches on just before the foot lands"
+        },
+        {
+          "id": "FJ1437M",
+          "level": 1,
+          "role": "Calf switches on just before the foot lands"
+        }
+      ]
+    },
+    {
+      "name": "Early swing",
+      "muscles": [
+        {
+          "id": "FJ1422",
+          "level": 2,
+          "role": "Swings the thigh forward"
+        },
+        {
+          "id": "FJ1431",
+          "level": 2,
+          "role": "Swings the thigh forward"
+        },
+        {
+          "id": "FJ1439",
+          "level": 2,
+          "role": "Lifts the foot to clear the ground"
+        },
+        {
+          "id": "FJ1442M",
+          "level": 3,
+          "role": "Absorbs the landing and keeps the knee from buckling"
+        },
+        {
+          "id": "FJ1443M",
+          "level": 3,
+          "role": "Absorbs the landing and keeps the knee from buckling"
+        },
+        {
+          "id": "FJ1441M",
+          "level": 3,
+          "role": "Absorbs the landing and keeps the knee from buckling"
+        },
+        {
+          "id": "FJ1437M",
+          "level": 3,
+          "role": "Brakes the ankle and supports body weight"
+        },
+        {
+          "id": "FJ1418M",
+          "level": 3,
+          "role": "Controls the hip as the body lands"
+        },
+        {
+          "id": "FJ1419M",
+          "level": 3,
+          "role": "Holds the pelvis level on one leg"
+        },
+        {
+          "id": "FJ1433M",
+          "level": 2,
+          "role": "Helps the other thigh muscles absorb the landing"
+        },
+        {
+          "id": "FJ1397M",
+          "level": 2,
+          "role": "Supports the ankle as weight comes on"
+        },
+        {
+          "id": "FJ1394M",
+          "level": 2,
+          "role": "Supports the ankle as weight comes on"
+        },
+        {
+          "id": "FJ1439M",
+          "level": 1,
+          "role": "Steadies the ankle at foot contact"
+        },
+        {
+          "id": "FJ1395M",
+          "level": 1,
+          "role": "Steadies the knee and hip at landing"
+        },
+        {
+          "id": "FJ1436M",
+          "level": 1,
+          "role": "Steadies the knee and hip at landing"
+        },
+        {
+          "id": "FJ1435M",
+          "level": 1,
+          "role": "Steadies the knee and hip at landing"
+        }
+      ]
+    },
+    {
+      "name": "Late swing",
+      "muscles": [
+        {
+          "id": "FJ1395",
+          "level": 3,
+          "role": "Slows the swinging lower leg before landing"
+        },
+        {
+          "id": "FJ1436",
+          "level": 3,
+          "role": "Slows the swinging lower leg before landing"
+        },
+        {
+          "id": "FJ1435",
+          "level": 3,
+          "role": "Slows the swinging lower leg before landing"
+        },
+        {
+          "id": "FJ1402",
+          "level": 2,
+          "role": "Works with the hamstrings to pull the leg back"
+        },
+        {
+          "id": "FJ1418",
+          "level": 2,
+          "role": "Switches on early to prepare the hip for landing"
+        },
+        {
+          "id": "FJ1419",
+          "level": 2,
+          "role": "Switches on early to steady the pelvis at landing"
+        },
+        {
+          "id": "FJ1442",
+          "level": 2,
+          "role": "Switches on early to stiffen the knee for landing"
+        },
+        {
+          "id": "FJ1443",
+          "level": 2,
+          "role": "Switches on early to stiffen the knee for landing"
+        },
+        {
+          "id": "FJ1439",
+          "level": 2,
+          "role": "Sets the foot for landing"
+        },
+        {
+          "id": "FJ1397",
+          "level": 1,
+          "role": "Calf switches on just before the foot lands"
+        },
+        {
+          "id": "FJ1437",
+          "level": 1,
+          "role": "Calf switches on just before the foot lands"
+        },
+        {
+          "id": "FJ1437M",
+          "level": 3,
+          "role": "Main push-off muscle; drives the body forward"
+        },
+        {
+          "id": "FJ1397M",
+          "level": 3,
+          "role": "Pushes off through the ankle"
+        },
+        {
+          "id": "FJ1394M",
+          "level": 2,
+          "role": "Pushes off through the ankle"
+        }
+      ]
+    }
+  ],
+  "unmapped": [],
+  "sources": [
+    "Chumanov ES, Wille CM, Michalski MP, Heiderscheit BC. Changes in muscle activation patterns when running step rate is increased. Gait Posture. 2012;36(2). doi:10.1016/j.gaitpost.2012.02.023 (PMC3387288)",
+    "Saito A, Tomita A, Ando R, Watanabe K, Akima H. Muscle synergies are consistent across level and uphill treadmill running. Sci Rep. 2018;8. doi:10.1038/s41598-018-24332-z (PMC5899144)",
+    "Bohm S, Mersmann F, Santuz A, Arampatzis A. The force-length-velocity potential of the human soleus muscle is related to the energetic cost of running. Proc Biol Sci. 2019;286(1917):20192560. doi:10.1098/rspb.2019.2560 (PMC6939913)",
+    "Moltó IN, Albiach JP, Amer-Cuenca JJ, Segura-Ortí E, Gabriel W, Martínez-Gramage J. Wearable sensors detect differences between the sexes in lower limb electromyographic activity and pelvis 3D kinematics during running. Sensors (Basel). 2020;20(22):6478. doi:10.3390/s20226478 (PMC7697594)",
+    "Schlink BR, Nordin AD, Ferris DP. Human myoelectric spatial patterns differ among lower limb muscles and locomotion speeds. Physiol Rep. 2020;8(23):e14652. doi:10.14814/phy2.14652 (PMC7718836)",
+    "Mohr M, von Tscharner V, Nigg S, Nigg BM. Systematic reduction of leg muscle activity throughout a standard assessment of running footwear. J Sport Health Sci. 2022;11(3). doi:10.1016/j.jshs.2021.01.003 (PMC9189700)",
+    "Shi S, Ni X, Ieong L, Li L, Liu Y. Comparison of time-frequency characteristics of lower limb EMG signals among different foot strike patterns during running using the EEMD algorithm. Life (Basel). 2025;15(9):1386. doi:10.3390/life15091386 (PMC12471321)"
+  ]
+}
