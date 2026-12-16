@@ -1,0 +1,305 @@
+{
+  "action": "Swimming",
+  "assumptions": "Front crawl (freestyle) at a steady training pace by a trained swimmer. Phases follow the right arm: entry and glide (hand enters and reaches forward), early pull (from full reach until the arm points straight down), late pull (from there until the hand leaves the water) and recovery (the arm swings over the water). The left arm is assumed to be half a stroke behind, so during the right arm's glide the left is in late pull, during early pull the left recovers, and so on; because recovery is shorter than the pull, this pairing is approximate. Only the shoulder and shoulder-blade muscles are listed, because those are the ones the opened sources describe phase by phase (from fine-wire EMG studies summarised in Heinlein 2010). Levels are my reading of those descriptions, not measured amplitudes. Triceps, biceps, forearm, trunk and leg (kick) muscles are left out: the sources opened either did not cover them or did not give their timing. Pectoralis major's clavicular, sternocostal and abdominal parts are given the same role. Infraspinatus, teres major and the arm muscles were not described by phase, so they are not listed.",
+  "phaseLabel": "right arm",
+  "phases": [
+    {
+      "name": "Entry and glide",
+      "muscles": [
+        {
+          "id": "FJ1521",
+          "level": 1,
+          "role": "Rotates the shoulder blade up as the arm reaches"
+        },
+        {
+          "id": "FJ1536",
+          "level": 1,
+          "role": "Anchors the shoulder blade during the reach"
+        },
+        {
+          "id": "FJ1537",
+          "level": 1,
+          "role": "Anchors the shoulder blade during the reach"
+        },
+        {
+          "id": "FJ1459",
+          "level": 1,
+          "role": "Rotates the shoulder blade up for the reach"
+        },
+        {
+          "id": "FJ1447M",
+          "level": 2,
+          "role": "Keeps pulling the body over the hand"
+        },
+        {
+          "id": "FJ1464M",
+          "level": 2,
+          "role": "Keeps pulling the body over the hand"
+        },
+        {
+          "id": "FJ1446M",
+          "level": 2,
+          "role": "Keeps pulling the body over the hand"
+        },
+        {
+          "id": "FJ1504M",
+          "level": 2,
+          "role": "Turns the arm inward during the push"
+        },
+        {
+          "id": "FJ1459M",
+          "level": 2,
+          "role": "Steadies the shoulder blade while pulling"
+        },
+        {
+          "id": "FJ1513M",
+          "level": 2,
+          "role": "Lifts the arm back as the hand exits"
+        },
+        {
+          "id": "FJ1467M",
+          "level": 2,
+          "role": "Lifts the arm out to the side at exit"
+        },
+        {
+          "id": "FJ1506M",
+          "level": 1,
+          "role": "Helps lift the arm out of the water"
+        },
+        {
+          "id": "FJ1536M",
+          "level": 1,
+          "role": "Pulls the shoulder blade back as the hand exits"
+        },
+        {
+          "id": "FJ1537M",
+          "level": 1,
+          "role": "Pulls the shoulder blade back as the hand exits"
+        }
+      ]
+    },
+    {
+      "name": "Early pull",
+      "muscles": [
+        {
+          "id": "FJ1447",
+          "level": 3,
+          "role": "Pulls the arm down and back through the water"
+        },
+        {
+          "id": "FJ1464",
+          "level": 3,
+          "role": "Pulls the arm down and back through the water"
+        },
+        {
+          "id": "FJ1446",
+          "level": 3,
+          "role": "Pulls the arm down and back through the water"
+        },
+        {
+          "id": "FJ1508",
+          "level": 2,
+          "role": "Works with pectoralis major to turn the arm inward"
+        },
+        {
+          "id": "FJ1459",
+          "level": 2,
+          "role": "Steadies the shoulder blade while pulling"
+        },
+        {
+          "id": "FJ1467M",
+          "level": 3,
+          "role": "Main recovery muscle; swings the arm out and over"
+        },
+        {
+          "id": "FJ1513M",
+          "level": 2,
+          "role": "Starts the recovery by lifting the arm back"
+        },
+        {
+          "id": "FJ1468M",
+          "level": 2,
+          "role": "Brings the arm forward for hand entry"
+        },
+        {
+          "id": "FJ1506M",
+          "level": 2,
+          "role": "Helps raise the arm over the water"
+        },
+        {
+          "id": "FJ1521M",
+          "level": 2,
+          "role": "Rotates the shoulder blade up during recovery"
+        },
+        {
+          "id": "FJ1459M",
+          "level": 2,
+          "role": "Rotates the shoulder blade up during recovery"
+        },
+        {
+          "id": "FJ1536M",
+          "level": 1,
+          "role": "Steady the shoulder blade during recovery"
+        },
+        {
+          "id": "FJ1537M",
+          "level": 1,
+          "role": "Steady the shoulder blade during recovery"
+        }
+      ]
+    },
+    {
+      "name": "Late pull",
+      "muscles": [
+        {
+          "id": "FJ1447",
+          "level": 2,
+          "role": "Keeps pulling the body over the hand"
+        },
+        {
+          "id": "FJ1464",
+          "level": 2,
+          "role": "Keeps pulling the body over the hand"
+        },
+        {
+          "id": "FJ1446",
+          "level": 2,
+          "role": "Keeps pulling the body over the hand"
+        },
+        {
+          "id": "FJ1504",
+          "level": 2,
+          "role": "Turns the arm inward during the push"
+        },
+        {
+          "id": "FJ1459",
+          "level": 2,
+          "role": "Steadies the shoulder blade while pulling"
+        },
+        {
+          "id": "FJ1513",
+          "level": 2,
+          "role": "Lifts the arm back as the hand exits"
+        },
+        {
+          "id": "FJ1467",
+          "level": 2,
+          "role": "Lifts the arm out to the side at exit"
+        },
+        {
+          "id": "FJ1506",
+          "level": 1,
+          "role": "Helps lift the arm out of the water"
+        },
+        {
+          "id": "FJ1536",
+          "level": 1,
+          "role": "Pulls the shoulder blade back as the hand exits"
+        },
+        {
+          "id": "FJ1537",
+          "level": 1,
+          "role": "Pulls the shoulder blade back as the hand exits"
+        },
+        {
+          "id": "FJ1521M",
+          "level": 1,
+          "role": "Rotates the shoulder blade up as the arm reaches"
+        },
+        {
+          "id": "FJ1536M",
+          "level": 1,
+          "role": "Anchors the shoulder blade during the reach"
+        },
+        {
+          "id": "FJ1537M",
+          "level": 1,
+          "role": "Anchors the shoulder blade during the reach"
+        },
+        {
+          "id": "FJ1459M",
+          "level": 1,
+          "role": "Rotates the shoulder blade up for the reach"
+        }
+      ]
+    },
+    {
+      "name": "Recovery",
+      "muscles": [
+        {
+          "id": "FJ1467",
+          "level": 3,
+          "role": "Main recovery muscle; swings the arm out and over"
+        },
+        {
+          "id": "FJ1513",
+          "level": 2,
+          "role": "Starts the recovery by lifting the arm back"
+        },
+        {
+          "id": "FJ1468",
+          "level": 2,
+          "role": "Brings the arm forward for hand entry"
+        },
+        {
+          "id": "FJ1506",
+          "level": 2,
+          "role": "Helps raise the arm over the water"
+        },
+        {
+          "id": "FJ1521",
+          "level": 2,
+          "role": "Rotates the shoulder blade up during recovery"
+        },
+        {
+          "id": "FJ1459",
+          "level": 2,
+          "role": "Rotates the shoulder blade up during recovery"
+        },
+        {
+          "id": "FJ1536",
+          "level": 1,
+          "role": "Steady the shoulder blade during recovery"
+        },
+        {
+          "id": "FJ1537",
+          "level": 1,
+          "role": "Steady the shoulder blade during recovery"
+        },
+        {
+          "id": "FJ1447M",
+          "level": 3,
+          "role": "Pulls the arm down and back through the water"
+        },
+        {
+          "id": "FJ1464M",
+          "level": 3,
+          "role": "Pulls the arm down and back through the water"
+        },
+        {
+          "id": "FJ1446M",
+          "level": 3,
+          "role": "Pulls the arm down and back through the water"
+        },
+        {
+          "id": "FJ1508M",
+          "level": 2,
+          "role": "Works with pectoralis major to turn the arm inward"
+        },
+        {
+          "id": "FJ1459M",
+          "level": 2,
+          "role": "Steadies the shoulder blade while pulling"
+        }
+      ]
+    }
+  ],
+  "unmapped": [
+    "Latissimus dorsi: main pulling muscle in early and late pull; not in the 3D model",
+    "Rectus abdominis: steadies the trunk during the pull; not in the 3D model"
+  ],
+  "sources": [
+    "Heinlein SA, Cosgarea AJ. Biomechanical considerations in the competitive swimmer's shoulder. Sports Health. 2010;2(6). doi:10.1177/1941738110377611 (PMC3438875). Freestyle section: muscle activity in glide, early and late pull-through and recovery",
+    "Martens J, Daly D, Deschamps K, Fernandes RJ, Staes F. Intra-individual variability of surface electromyography in front crawl swimming. PLoS One. 2015;10(12):e0144998. doi:10.1371/journal.pone.0144998 (PMC4682934). Middle deltoid highest in exit and recovery; rectus abdominis in pull and push"
+  ]
+}
